@@ -1,13 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, FlatList, ActivityIndicator, Alert } from 'react-native';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused, useRoute } from '@react-navigation/native'; // Adicione useRoute
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbxPYaMiVLVZrl0Le0HFTtjs8GQfz2o912L3_MPS_iSDvxnIrXoosz2yrbJqSeIIiXfR/exec';
 
-export default function ProfileScreen({ clienteData }) {
+// Receba as props "props" ou "route", e não "clienteData" diretamente
+export default function ProfileScreen() { 
   const [historicoCompras, setHistoricoCompras] = useState([]);
   const [loading, setLoading] = useState(true);
   const isFocused = useIsFocused();
+  const route = useRoute();
+  
+  // Obtenha clienteData de route.params
+  const { clienteData } = route.params || {};
 
   const fetchHistorico = async () => {
     if (!clienteData || !clienteData.ID) {

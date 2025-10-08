@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, FlatList, ActivityIndicator, Alert, Button, Modal, TextInput, TouchableOpacity } from 'react-native';
 import { useIsFocused, useNavigation, useRoute } from '@react-navigation/native';
 
+// Importe o novo componente ProductCard
+import ProductCard from '../components/ProductCard';
+
 const API_URL = 'https://script.google.com/macros/s/AKfycbxPYaMiVLVZrl0Le0HFTtjs8GQfz2o912L3_MPS_iSDvxnIrXoosz2yrbJqSeIIiXfR/exec';
 
 export default function ClientEstoqueScreen() {
@@ -16,6 +19,10 @@ export default function ClientEstoqueScreen() {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [produtoSelecionado, setProdutoSelecionado] = useState(null);
   const [quantidade, setQuantidade] = useState('1');
+
+  useEffect(() => {
+    console.log('📦 Parâmetros recebidos:', route.params);
+  }, []);
 
   const fetchEstoque = async () => {
     try {
@@ -116,6 +123,10 @@ export default function ClientEstoqueScreen() {
       setLoading(false);
     }
   };
+
+  /*const renderItem = ({ item }) => (
+    <ProductCard produto={item} onComprar={handleComprar} />
+  );*/
 
   const renderItem = ({ item }) => (
     <View style={styles.item}>

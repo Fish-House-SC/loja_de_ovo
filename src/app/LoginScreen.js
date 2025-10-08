@@ -1,12 +1,13 @@
+// src/app/LoginScreen.js
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, TextInput, Button, Alert, ActivityIndicator, TouchableOpacity } from 'react-native';
-import { auth } from './firebaseConfig';
+import { auth } from '../firebaseConfig';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useNavigation } from '@react-navigation/native';
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbxPYaMiVLVZrl0Le0HFTtjs8GQfz2o912L3_MPS_iSDvxnIrXoosz2yrbJqSeIIiXfR/exec';
 
-export default function LoginScreen({ onLoginSuccess }) {
+export default function LoginScreen() { 
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [loading, setLoading] = useState(false);
@@ -21,15 +22,18 @@ export default function LoginScreen({ onLoginSuccess }) {
     setLoading(true);
 
     try {
+      // 1. Tente fazer a autenticação com o Firebase
       await signInWithEmailAndPassword(auth, email, senha);
       
-      const response = await fetch(`${API_URL}?sheet=Clientes&clienteEmail=${email}`);
-      const clienteData = await response.json();
-      
-      onLoginSuccess(clienteData);
+      // Se a autenticação der certo, a lógica em App.js será ativada.
+      // O App.js agora é responsável por buscar os dados da API e navegar.
+
+      // Mostre um alerta de sucesso
+      Alert.alert('Sucesso', 'Login realizado com sucesso!');
 
     } catch (error) {
       console.error(error);
+      // O `catch` agora só lida com erros de autenticação do Firebase
       Alert.alert('Erro', 'Email ou senha incorretos.');
     } finally {
       setLoading(false);
@@ -68,8 +72,9 @@ export default function LoginScreen({ onLoginSuccess }) {
         onPress={handleLogin}
         color="#28a745"
       />
-      ---
+      
       <Text style={styles.textoCadastro}>Não tem uma conta?</Text>
+      
       <TouchableOpacity onPress={() => navigation.navigate('CadastroCliente')}>
         <Text style={styles.textoLink}>Cadastre-se</Text>
       </TouchableOpacity>
